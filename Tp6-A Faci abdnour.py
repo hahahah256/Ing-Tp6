@@ -21,15 +21,3 @@ print(f"Q3: {q3:.1f}")  # print with one decimal
 new = df[df["year"] >= 2020]  # keep cars from 2020 or later
 c = new.loc[new["price"].idxmin()]  # row of the cheapest one
 print("Q4:", c["model"], c["year"], c["price"])  # print model, year, price
-q5 = (df["km"] < 70000).sum()  # True for each car under 70000 km; sum counts the Trues
-print("Q5:", q5)  # print the count
-
-f = df.groupby("fuel")["price"].mean()  # average price for each fuel type
-print(f"Q6: diesel {round(f['diesel'])}, petrol {round(f['petrol'])}")  # print both as whole numbers
-
-gap = df.groupby("model")["price"].max() - df.groupby("model")["price"].min()  # gap = most expensive minus cheapest, per model
-print("Q7:", gap.idxmax(), gap.max())  # model with the biggest gap, then the gap itself
-
-df["ppk"] = df["price"] / df["km"]  # new column: price per km
-c = df.loc[df["ppk"].idxmin()]  # row with the lowest price per km
-print("Q8:", c["model"], c["year"])  # print model and year
